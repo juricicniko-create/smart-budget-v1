@@ -1,0 +1,396 @@
+/* ============================================================
+   Smart Budget — styles.css
+   Organizacija: tokens / reset / layout / komponente / responsive
+   ============================================================ */
+
+/* ---------- DESIGN TOKENS ---------- */
+:root {
+    /* Pozadina stranice (ljubičasti gradijent kao na referenci) */
+    --bg-page: radial-gradient(1200px 700px at 75% -15%, #c6b4f4, #a892e6 55%, #9580dd);
+
+    /* Tamne plohe aplikacije */
+    --surface-0: #131318;   /* vanjska ploča */
+    --surface-1: #1c1c23;   /* kartice / paneli */
+    --surface-2: #24242d;   /* hover / istaknuto */
+    --border:    #2c2c36;
+
+    /* Akcenti */
+    --accent:    #2dd4bf;   /* teal */
+    --accent-2:  #3b82f6;   /* plava */
+
+    /* Semantika */
+    --income:    #34d399;
+    --expense:   #f87171;
+
+    /* Tekst */
+    --text:      #f3f4f6;
+    --text-muted:#9aa0ac;
+    --text-dim:  #6b7280;
+
+    --radius:    16px;
+    --radius-sm: 10px;
+    --shadow:    0 24px 60px rgba(20, 12, 40, .35);
+
+    --font:      'JetBrains Mono', ui-monospace, 'Courier New', monospace;
+
+    --sidebar-w: 260px;
+}
+
+/* ---------- RESET ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font);
+    background: var(--surface-0);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+    letter-spacing: -0.01em;
+}
+
+h1, h2, h3 { line-height: 1.2; }
+button { font-family: inherit; cursor: pointer; }
+
+/* Skip link */
+.skip-link {
+    position: absolute; top: -60px; left: 1rem;
+    background: var(--accent); color: #04201d;
+    padding: .55rem 1rem; border-radius: var(--radius-sm);
+    text-decoration: none; font-weight: 600; z-index: 100;
+    transition: top .2s;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ---------- LAYOUT ---------- */
+.app {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) 1fr;
+    width: 100%;
+    min-height: 100vh;
+    background: var(--surface-0);
+}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar {
+    background: var(--surface-0);
+    border-right: 1px solid var(--border);
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex; align-items: center; gap: .6rem;
+    padding: .25rem .5rem 1.5rem;
+    font-size: 1.15rem; font-weight: 700;
+}
+.brand-mark { color: var(--accent); font-size: 1.3rem; }
+
+.nav { display: flex; flex-direction: column; gap: .25rem; }
+.nav-item {
+    display: flex; align-items: center; gap: .75rem;
+    width: 100%; text-align: left;
+    padding: .7rem .9rem;
+    background: transparent; border: none;
+    color: var(--text-muted);
+    font-size: .95rem; border-radius: var(--radius-sm);
+    transition: background .15s, color .15s;
+}
+.nav-item:hover { background: var(--surface-1); color: var(--text); }
+.nav-item.is-active {
+    background: rgba(45, 212, 191, .12);
+    color: var(--accent);
+    font-weight: 600;
+}
+.nav-icon { width: 1.2rem; text-align: center; opacity: .9; }
+
+.sidebar-foot {
+    margin-top: auto;
+    padding: 1rem .9rem 0;
+    border-top: 1px solid var(--border);
+}
+.sidebar-balance-label { font-size: .75rem; color: var(--text-dim); }
+.sidebar-balance { font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+.sidebar-balance.is-neg { color: var(--expense); }
+
+/* ---------- MAIN ---------- */
+.main { display: flex; flex-direction: column; min-width: 0; }
+
+.topbar {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1.25rem 1.75rem;
+    border-bottom: 1px solid var(--border);
+}
+.page-title { font-size: 1.35rem; font-weight: 700; }
+
+.view-root { padding: 1.75rem; }
+.view-root:focus { outline: none; }
+
+/* Hamburger (skriven na desktopu) */
+.hamburger {
+    display: none;
+    flex-direction: column; gap: 4px;
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: .55rem;
+}
+.hamburger span {
+    width: 20px; height: 2px; background: var(--text);
+    border-radius: 2px; transition: .2s;
+}
+
+.sidebar-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 0, .5);
+    z-index: 40;
+}
+
+/* ---------- KARTICE (stats) ---------- */
+.cards-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1rem; margin-bottom: 1.5rem;
+}
+.stat-card {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.4rem;
+}
+.stat-label { font-size: .85rem; color: var(--text-muted); margin-bottom: .4rem; }
+.stat-value { font-size: 1.6rem; font-weight: 700; }
+.stat-card.income .stat-value { color: var(--income); }
+.stat-card.expense .stat-value { color: var(--expense); }
+.stat-card.accent .stat-value { color: var(--accent); }
+.stat-card.danger .stat-value { color: var(--expense); }
+
+/* ---------- PANELI ---------- */
+.panel {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+.panel-title { font-size: 1.05rem; margin-bottom: 1rem; }
+.panel-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;
+}
+.panel-head .panel-title { margin-bottom: 0; }
+.panel-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+}
+.panel-grid .panel { margin-bottom: 0; }
+
+/* ---------- LISTA TRANSAKCIJA ---------- */
+.tx-list { display: flex; flex-direction: column; gap: .5rem; }
+.tx-item {
+    display: flex; align-items: center; gap: .85rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: .7rem .9rem;
+}
+.tx-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.tx-info { display: flex; flex-direction: column; gap: .2rem; min-width: 0; flex: 1; }
+.tx-desc { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tx-meta { font-size: .78rem; color: var(--text-muted); display: flex; align-items: center; gap: .5rem; }
+.tx-badge { padding: .1rem .5rem; border-radius: 999px; font-weight: 600; font-size: .72rem; }
+.tx-amount { font-weight: 700; white-space: nowrap; }
+.tx-item.is-income .tx-amount { color: var(--income); }
+.tx-item.is-expense .tx-amount { color: var(--expense); }
+.btn-delete {
+    background: transparent; border: none; color: var(--text-dim);
+    font-size: 1rem; padding: .2rem .4rem; border-radius: 6px;
+    transition: .15s;
+}
+.btn-delete:hover { color: var(--expense); background: rgba(248, 113, 113, .12); }
+
+.empty-state, .chart-empty {
+    color: var(--text-muted); text-align: center;
+    padding: 1.75rem 1rem; font-size: .92rem;
+}
+
+/* ---------- FORMA ---------- */
+.form-row { display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.form-group { display: flex; flex-direction: column; gap: .35rem; flex: 1; min-width: 130px; }
+.form-group--wide { flex: 2; }
+.form-group label { font-size: .82rem; color: var(--text-muted); }
+.form-group input, .form-group select, .search-input {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: .6rem .75rem;
+    color: var(--text); font-size: .92rem;
+}
+.form-group input:focus, .form-group select:focus, .search-input:focus {
+    outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent;
+}
+.search-input { min-width: 200px; }
+
+/* Gumbi */
+.btn-primary {
+    background: var(--accent); color: #04201d;
+    border: none; border-radius: var(--radius-sm);
+    padding: .7rem 1.4rem; font-weight: 700; font-size: .95rem;
+    transition: filter .15s;
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-secondary {
+    background: var(--surface-2); color: var(--text);
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: .55rem 1rem; font-weight: 600;
+}
+.btn-secondary:hover { background: var(--surface-0); }
+.btn-danger {
+    background: rgba(248, 113, 113, .12); color: var(--expense);
+    border: 1px solid rgba(248, 113, 113, .35);
+    border-radius: var(--radius-sm); padding: .6rem 1.1rem; font-weight: 600;
+}
+.btn-danger:hover { background: rgba(248, 113, 113, .2); }
+
+/* ---------- FILTERI ---------- */
+.filter-buttons { display: flex; gap: .5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.filter-btn {
+    background: var(--surface-2); color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 999px; padding: .4rem 1rem; font-size: .85rem;
+    transition: .15s;
+}
+.filter-btn:hover { color: var(--text); }
+.filter-btn.is-active {
+    background: var(--accent); color: #04201d; border-color: transparent; font-weight: 600;
+}
+
+/* ---------- GRAFOVI ---------- */
+.chart { position: relative; margin-top: 1.75rem; }
+.chart-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.chart-labels, .chart-values { position: absolute; left: 0; right: 0; }
+.chart-labels { bottom: -1.4rem; height: 1.2rem; }
+.chart-label {
+    position: absolute; transform: translateX(-50%);
+    font-size: .72rem; color: var(--text-muted); white-space: nowrap;
+}
+.chart-values { top: 0; bottom: 0; pointer-events: none; }
+.chart-value {
+    position: absolute; transform: translateX(-50%);
+    font-size: .68rem; color: var(--text-muted);
+}
+.chart-legend {
+    display: flex; gap: 1.25rem; justify-content: flex-end;
+    font-size: .8rem; color: var(--text-muted); margin-bottom: .25rem;
+}
+.chart-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: .4rem; }
+
+/* ---------- KALENDAR ---------- */
+.cal-toolbar {
+    display: flex; align-items: center; justify-content: center;
+    gap: 1.25rem; margin-bottom: 1.25rem;
+}
+.cal-title { font-size: 1.1rem; min-width: 180px; text-align: center; }
+.cal-nav {
+    background: var(--surface-2); border: 1px solid var(--border);
+    color: var(--text); width: 2.2rem; height: 2.2rem;
+    border-radius: var(--radius-sm); font-size: 1.2rem;
+}
+.cal-nav:hover { background: var(--surface-0); }
+
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: .4rem; }
+.cal-head {
+    text-align: center; font-size: .75rem; color: var(--text-dim);
+    font-weight: 600; padding-bottom: .25rem;
+}
+.cal-cell {
+    aspect-ratio: 1 / 1;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    display: flex; flex-direction: column;
+    align-items: flex-start; justify-content: space-between;
+    padding: .35rem .45rem; color: var(--text);
+    transition: transform .1s, border-color .15s;
+}
+.cal-cell.is-empty { background: transparent; border: none; cursor: default; }
+.cal-cell:not(.is-empty):hover { transform: translateY(-2px); border-color: var(--accent); }
+.cal-num { font-size: .8rem; color: var(--text-muted); }
+.cal-amount { font-size: .72rem; font-weight: 700; align-self: flex-end; }
+.cal-cell.is-pos { background: rgba(52, 211, 153, .14); border-color: rgba(52, 211, 153, .4); }
+.cal-cell.is-pos .cal-amount { color: var(--income); }
+.cal-cell.is-neg { background: rgba(248, 113, 113, .14); border-color: rgba(248, 113, 113, .4); }
+.cal-cell.is-neg .cal-amount { color: var(--expense); }
+.cal-cell.is-selected { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.cal-key {
+    display: flex; gap: 1.25rem; flex-wrap: wrap; align-items: center;
+    margin-top: 1.25rem; font-size: .8rem; color: var(--text-muted);
+}
+.cal-key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: .35rem; }
+.dot-pos { background: rgba(52, 211, 153, .55); }
+.dot-neg { background: rgba(248, 113, 113, .55); }
+.cal-hint { margin-left: auto; color: var(--text-dim); }
+
+/* ---------- TEČAJEVI / POSTAVKE ---------- */
+.rates-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .75rem; }
+.rate-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 1rem; text-align: center;
+}
+.rate-cur { display: block; color: var(--accent); font-weight: 700; }
+.rate-val { display: block; font-size: 1.25rem; font-weight: 700; margin: .25rem 0; }
+.rate-note { font-size: .72rem; color: var(--text-dim); }
+
+.loading { text-align: center; color: var(--text-muted); padding: 1.5rem; }
+.loading::after { content: '⏳'; margin-left: .4rem; }
+.error-state { text-align: center; padding: 1.25rem; }
+.error-state p { color: var(--expense); margin-bottom: .85rem; }
+.settings-text { color: var(--text-muted); margin-bottom: 1rem; }
+.settings-text strong { color: var(--text); }
+
+/* ---------- NOTIFIKACIJE ---------- */
+.notification-container {
+    position: fixed; bottom: 1.5rem; right: 1.5rem;
+    display: flex; flex-direction: column; gap: .6rem; z-index: 100;
+}
+.notification {
+    background: var(--surface-1); color: var(--text);
+    border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm); padding: .8rem 1.1rem;
+    box-shadow: var(--shadow); font-size: .9rem;
+    opacity: 0; transform: translateX(20px); transition: .3s;
+}
+.notification.show { opacity: 1; transform: translateX(0); }
+.notification-success { border-left-color: var(--income); }
+.notification-error { border-left-color: var(--expense); }
+.notification-info { border-left-color: var(--accent-2); }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 860px) {
+    body { padding: 0; }
+    .app {
+        grid-template-columns: 1fr;
+        border-radius: 0;
+        min-height: 100vh;
+    }
+    /* Sidebar postaje izvlačni izbornik */
+    .sidebar {
+        position: fixed; top: 0; left: 0; bottom: 0;
+        width: var(--sidebar-w); z-index: 50;
+        transform: translateX(-100%);
+        transition: transform .25s ease;
+    }
+    .sidebar.is-open { transform: translateX(0); }
+    .hamburger { display: flex; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .panel-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+
+@media (max-width: 480px) {
+    .view-root, .topbar { padding: 1.1rem; }
+    .cal-grid { gap: .25rem; }
+    .cal-amount { font-size: .6rem; }
+    .cal-num { font-size: .72rem; }
+}
+
+/* Poštuj smanjeni pokret */
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}

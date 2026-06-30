@@ -1,0 +1,16 @@
+{
+  "income": [
+    { "id": "placa",      "label": "Plaća",      "color": "#34d399" },
+    { "id": "honorar",    "label": "Honorar",    "color": "#22d3ee" },
+    { "id": "dar",        "label": "Dar",        "color": "#a78bfa" },
+    { "id": "ostalo_in",  "label": "Ostalo",     "color": "#94a3b8" }
+  ],
+  "expense": [
+    { "id": "hrana",      "label": "Hrana",      "color": "#f87171" },
+    { "id": "rezije",     "label": "Režije",     "color": "#fb923c" },
+    { "id": "zabava",     "label": "Zabava",     "color": "#f472b6" },
+    { "id": "prijevoz",   "label": "Prijevoz",   "color": "#60a5fa" },
+    { "id": "zdravlje",   "label": "Zdravlje",   "color": "#2dd4bf" },
+    { "id": "ostalo_ex",  "label": "Ostalo",     "color": "#94a3b8" }
+  ]
+}
